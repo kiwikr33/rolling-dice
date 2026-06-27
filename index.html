@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+    text-align:center;
+    font-family:Arial;
+}
+#dice{
+    font-size:150px; /* Smaller dice */
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Click the Dice</h2>
+<div id="dice" onclick="roll()"></div>
+
+<script>
+let dice = document.getElementById("dice");
+let faces = ['&#9856;','&#9857;','&#9858;','&#9859;','&#9860;','&#9861;'];
+let timer, stop = true;
+
+function change(){
+    dice.innerHTML = faces[Math.floor(Math.random()*6)];
+}
+
+function roll(){
+    if(stop){
+        timer = setInterval(change,100);
+        stop = false;
+    }else{
+        clearInterval(timer);
+        stop = true;
+    }
+}
+
+roll(); // Start automatically
+</script>
+
+</body>
+</html>
